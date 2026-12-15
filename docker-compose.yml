@@ -1,0 +1,27 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: wallet
+      MYSQL_USER: wallet
+      MYSQL_PASSWORD: wallet
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3306:3306"
+    healthcheck:   # 等 MySQL 真正能连上，再启动 app
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/wallet?useSSL=false&allowPublicKeyRetrieval=true
+      DB_USER: wallet
+      DB_PASSWORD: wallet
+      JWT_SECRET: docker-demo-secret-please-change-32-bytes
+    depends_on:
+      mysql:
+        condition: service_healthy
