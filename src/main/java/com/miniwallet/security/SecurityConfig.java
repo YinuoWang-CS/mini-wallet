@@ -39,7 +39,8 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())  // 用 JWT、不用 Cookie，所以不需要 CSRF 防护
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/api/auth/**", "/error").permitAll()  // 注册、登录、错误页不需要 token
+                .requestMatchers("/api/auth/**", "/error",
+                        "/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()  // 加上 Swagger 的三个路径
                 .anyRequest().authenticated())                // 其他接口都要 token
             .oauth2ResourceServer(o -> o.jwt(Customizer.withDefaults()));  // 校验请求头里的 Bearer token
         return http.build();
