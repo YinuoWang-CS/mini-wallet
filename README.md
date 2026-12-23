@@ -109,3 +109,9 @@ curl localhost:8080/api/accounts/2/reconciliation -H "Authorization: Bearer $TOK
 - Redis 缓存（余额永远以数据库为准，不能拿缓存做扣款依据）
 - Refresh token、限流
 - 多币种换汇
+
+## Kubernetes
+
+Runs on Docker Desktop Kubernetes: Deployments, Services, Secret, PVC and a readiness probe. See [k8s/README.md](k8s/README.md) for setup steps and 3 troubleshooting drills.
+
+可以在 Docker Desktop 自带的 Kubernetes 上运行，步骤和 3 个排障练习见 [k8s/README.md](k8s/README.md)。

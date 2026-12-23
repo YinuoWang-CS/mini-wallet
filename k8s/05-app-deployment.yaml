@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mini-wallet
+  namespace: mini-wallet
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mini-wallet
+  template:
+    metadata:
+      labels:
+        app: mini-wallet
+    spec:
+      containers:
+        - name: mini-wallet
+          image: mini-wallet:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_URL
+              value: "jdbc:mysql://mysql:3306/wallet?useSSL=false&allowPublicKeyRetrieval=true"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: wallet-secret
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: wallet-secret
+                  key: DB_PASSWORD
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: wallet-secret
+                  key: JWT_SECRET
+          readinessProbe:
+            httpGet:
+              path: /v3/api-docs
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+

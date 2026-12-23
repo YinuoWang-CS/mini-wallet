@@ -2,3 +2,5 @@ target/
 .idea/
 *.iml
 .DS_Store
+
+k8s/01-secret.yaml
